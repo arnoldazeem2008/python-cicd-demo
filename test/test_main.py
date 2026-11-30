@@ -1,29 +1,21 @@
-
 def test_root_endpoint(client):
     response = client.get("/")
 
     assert response.status_code == 200
-    assert response.json() == {
-        "message": "Welcome to the Python CI/CD Demo!"
-    }
+    assert response.json() == {"message": "Welcome to the Python CI/CD Demo!"}
 
 
 def test_health_endpoint(client):
     response = client.get("/health")
 
     assert response.status_code == 200
-    assert response.json() == {
-        "status": "broken"
-    }
+    assert response.json() == {"status": "healthy"}
 
 
 def test_create_task(client):
     response = client.post(
         "/tasks",
-        json={
-            "title": "Learn CI/CD",
-            "description": "Build my first pipeline"
-        }
+        json={"title": "Learn CI/CD", "description": "Build my first pipeline"},
     )
 
     assert response.status_code == 201
@@ -33,10 +25,7 @@ def test_create_task(client):
 
 
 def test_get_tasks(client):
-    client.post(
-        "/tasks",
-        json={"title": "First task"}
-    )
+    client.post("/tasks", json={"title": "First task"})
 
     response = client.get("/tasks")
 
@@ -45,10 +34,7 @@ def test_get_tasks(client):
 
 
 def test_get_single_task(client):
-    client.post(
-        "/tasks",
-        json={"title": "Learn Python"}
-    )
+    client.post("/tasks", json={"title": "Learn Python"})
 
     response = client.get("/tasks/1")
 
@@ -57,18 +43,15 @@ def test_get_single_task(client):
 
 
 def test_update_task(client):
-    client.post(
-        "/tasks",
-        json={"title": "Old title"}
-    )
+    client.post("/tasks", json={"title": "Old title"})
 
     response = client.put(
         "/tasks/1",
         json={
             "title": "New title",
             "description": "Updated description",
-            "completed": True
-        }
+            "completed": True,
+        },
     )
 
     assert response.status_code == 200
@@ -77,10 +60,7 @@ def test_update_task(client):
 
 
 def test_delete_task(client):
-    client.post(
-        "/tasks",
-        json={"title": "Task to delete"}
-    )
+    client.post("/tasks", json={"title": "Task to delete"})
 
     response = client.delete("/tasks/1")
 
@@ -98,12 +78,6 @@ def test_get_nonexistent_task(client):
 
 
 def test_create_task_invalid_title(client):
-    response = client.post(
-        "/tasks",
-        json={
-            "title": "",
-            "description": "Invalid task"
-        }
-    )
+    response = client.post("/tasks", json={"title": "", "description": "Invalid task"})
 
     assert response.status_code == 422

@@ -2,9 +2,7 @@ from fastapi import FastAPI, HTTPException, status
 from pydantic import BaseModel, Field
 
 app = FastAPI(
-    title="Python CI/CD Demo",
-    description="A simple Task Manager API",
-    version="1.0.0"
+    title="Python CI/CD Demo", description="A simple Task Manager API", version="1.0.0"
 )
 
 
@@ -38,7 +36,6 @@ def reset_tasks():
     next_task_id = 1
 
 
-
 # 3. API endpoints
 @app.get("/")
 def root():
@@ -51,16 +48,11 @@ def health_check():
 
 
 # CREATE
-@app.post("/tasks", response_model=Task,
-          status_code=status.HTTP_201_CREATED)
+@app.post("/tasks", response_model=Task, status_code=status.HTTP_201_CREATED)
 def create_task(task: TaskCreate):
     global next_task_id
 
-    new_task = Task(
-        id=next_task_id,
-        title=task.title,
-        description=task.description
-    )
+    new_task = Task(id=next_task_id, title=task.title, description=task.description)
 
     tasks[next_task_id] = new_task
     next_task_id += 1
@@ -79,8 +71,7 @@ def get_tasks():
 def get_task(task_id: int):
     if task_id not in tasks:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Task not found"
+            status_code=status.HTTP_404_NOT_FOUND, detail="Task not found"
         )
 
     return tasks[task_id]
@@ -91,15 +82,14 @@ def get_task(task_id: int):
 def update_task(task_id: int, updated_task: TaskUpdate):
     if task_id not in tasks:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Task not found"
+            status_code=status.HTTP_404_NOT_FOUND, detail="Task not found"
         )
 
     task = Task(
         id=task_id,
         title=updated_task.title,
         description=updated_task.description,
-        completed=updated_task.completed
+        completed=updated_task.completed,
     )
 
     tasks[task_id] = task
@@ -112,8 +102,7 @@ def update_task(task_id: int, updated_task: TaskUpdate):
 def delete_task(task_id: int):
     if task_id not in tasks:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Task not found"
+            status_code=status.HTTP_404_NOT_FOUND, detail="Task not found"
         )
 
     del tasks[task_id]
