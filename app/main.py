@@ -32,6 +32,13 @@ tasks: dict[int, Task] = {}
 next_task_id = 1
 
 
+def reset_tasks():
+    global next_task_id
+    tasks.clear()
+    next_task_id = 1
+
+
+
 # 3. API endpoints
 @app.get("/")
 def root():
