@@ -1,19 +1,24 @@
+# Virtual environment
+.venv/
+venv/
+
 # Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-
-# Virtual environments
-venv/
-.venv/
 
 # IDE
 .idea/
 
-# Environment variables
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 
-# Testing
+# Test and lint caches
 .pytest_cache/
-.coverage
-htmlcov/
+.ruff_cache/
+
+# Build files
+build/
+dist/
+*.egg-info/
